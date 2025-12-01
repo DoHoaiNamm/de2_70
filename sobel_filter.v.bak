@@ -1,0 +1,90 @@
+// --------------------------------------------------------------------
+// Tên file: sobel_filter.v
+// Chức năng: Dò biên (Edge Detection) giống Sobel
+// --------------------------------------------------------------------
+module sobel_filter (
+    input             clk,
+    input             reset_n,
+    input             enable_read, // Tín hiệu báo đang đọc dữ liệu (VGA_Read)
+    
+    // Đầu vào RGB 10-bit
+    input      [9:0]  in_r,
+    input      [9:0]  in_g,
+    input      [9:0]  in_b,
+    
+    // Đầu ra RGB 10-bit (Ảnh đen trắng chỉ có viền)
+    output reg [9:0]  out_r,
+    output reg [9:0]  out_g,
+    output reg [9:0]  out_b
+);
+
+    // 1. Chuyển sang ảnh xám (Grayscale)
+    // Công thức đơn giản: Gray = (R + 2*G + B) / 4
+    wire [11:0] gray_sum = in_r + {in_g, 1'b0} + in_b;
+    wire [9:0]  gray = gray_sum[11:2];
+
+    // 2. Tạo Line Buffer (Bộ nhớ 1 dòng - RAM)
+    // Độ phân giải ngang VGA là 640 pixel -> Cần bộ nhớ sâu 640
+    reg [9:0] line_buffer [0:639]; 
+    reg [9:0] wr_ptr;
+    
+    reg [9:0] pixel_up;   // Pixel ở dòng trên
+    reg [9:0] pixel_left; // Pixel ở bên trái
+    
+    // Biến tính toán
+    reg [9:0] diff_x;
+    reg [9:0] diff_y;
+    reg [10:0] total_edge;
+
+    always @(posedge clk or negedge reset_n) begin
+        if (!reset_n) begin
+            out_r <= 0; out_g <= 0; out_b <= 0;
+            wr_ptr <= 0;
+            pixel_left <= 0;
+        end 
+        else begin
+            if (enable_read) begin
+                // --- A. Đọc/Ghi RAM (Để lấy pixel dòng trên) ---
+                pixel_up <= line_buffer[wr_ptr]; // Đọc pixel dòng cũ
+                line_buffer[wr_ptr] <= gray;     // Ghi pixel dòng mới đè lên
+                
+                // Tăng con trỏ RAM (từ 0 đến 639)
+                if (wr_ptr == 639) wr_ptr <= 0;
+                else wr_ptr <= wr_ptr + 1;
+
+                // --- B. Tính toán Sobel (Độ lệch màu) ---
+                // Tính độ lệch ngang: |Hiện tại - Trái|
+                if (gray > pixel_left) diff_x = gray - pixel_left;
+                else diff_x = pixel_left - gray;
+                
+                // Tính độ lệch dọc: |Hiện tại - Trên|
+                if (gray > pixel_up) diff_y = gray - pixel_up;
+                else diff_y = pixel_up - gray;
+
+                // Cộng tổng độ lệch (Cạnh = Ngang + Dọc)
+                total_edge = diff_x + diff_y;
+
+                // --- C. Xuất kết quả ---
+                // Nếu tổng độ lệch > 1023 thì giữ ở 1023 (tránh tràn số)
+                // Nhân 2 để viền sáng rõ hơn
+                if (total_edge > 511) begin
+                    out_r <= 1023;
+                    out_g <= 1023;
+                    out_b <= 1023;
+                end else begin
+                    out_r <= total_edge[9:0] << 1; 
+                    out_g <= total_edge[9:0] << 1;
+                    out_b <= total_edge[9:0] << 1;
+                end
+
+                // Lưu pixel hiện tại để dùng làm "pixel trái" cho vòng sau
+                pixel_left <= gray;
+            end
+            else begin
+                // Khi không quét hình (Blanking), reset con trỏ về 0
+                wr_ptr <= 0;
+                out_r <= 0; out_g <= 0; out_b <= 0;
+            end
+        end
+    end
+endmodule

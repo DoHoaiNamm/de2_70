@@ -1,0 +1,2 @@
+Warning (10268): Verilog HDL information at threshold_filter.v(30): always construct contains both blocking and non-blocking assignments
+Warning (10268): Verilog HDL information at sobel_filter.v(56): always construct contains both blocking and non-blocking assignments

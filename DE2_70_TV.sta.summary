@@ -1,0 +1,253 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow Model Setup 'iTD1_CLK27'
+Slack : -5.998
+TNS   : -2253.292
+
+Type  : Slow Model Setup 'u6|sdram_pll1|altpll_component|pll|clk[0]'
+Slack : -5.949
+TNS   : -374.443
+
+Type  : Slow Model Setup 'iCLK_50'
+Slack : -2.849
+TNS   : -96.360
+
+Type  : Slow Model Setup 'I2C_AV_Config:u1|mI2C_CTRL_CLK'
+Slack : -2.430
+TNS   : -91.586
+
+Type  : Slow Model Setup 'VGA_Ctrl:u9|oVGA_HS'
+Slack : -1.596
+TNS   : -18.698
+
+Type  : Slow Model Setup 'iTD1_HS'
+Slack : -0.999
+TNS   : -5.371
+
+Type  : Slow Model Setup 'u6|sdram_pll1|altpll_component|pll|clk[2]'
+Slack : 51.150
+TNS   : 0.000
+
+Type  : Slow Model Hold 'iCLK_50'
+Slack : -2.733
+TNS   : -2.733
+
+Type  : Slow Model Hold 'iTD1_CLK27'
+Slack : -2.717
+TNS   : -2.717
+
+Type  : Slow Model Hold 'I2C_AV_Config:u1|mI2C_CTRL_CLK'
+Slack : 0.391
+TNS   : 0.000
+
+Type  : Slow Model Hold 'VGA_Ctrl:u9|oVGA_HS'
+Slack : 0.391
+TNS   : 0.000
+
+Type  : Slow Model Hold 'iTD1_HS'
+Slack : 0.391
+TNS   : 0.000
+
+Type  : Slow Model Hold 'u6|sdram_pll1|altpll_component|pll|clk[0]'
+Slack : 0.391
+TNS   : 0.000
+
+Type  : Slow Model Hold 'u6|sdram_pll1|altpll_component|pll|clk[2]'
+Slack : 0.391
+TNS   : 0.000
+
+Type  : Slow Model Recovery 'u6|sdram_pll1|altpll_component|pll|clk[0]'
+Slack : -6.102
+TNS   : -1083.040
+
+Type  : Slow Model Recovery 'u6|sdram_pll1|altpll_component|pll|clk[2]'
+Slack : -4.430
+TNS   : -61.800
+
+Type  : Slow Model Recovery 'iTD1_CLK27'
+Slack : -3.491
+TNS   : -2238.446
+
+Type  : Slow Model Recovery 'VGA_Ctrl:u9|oVGA_HS'
+Slack : -2.370
+TNS   : -28.440
+
+Type  : Slow Model Recovery 'iCLK_50'
+Slack : -1.816
+TNS   : -41.914
+
+Type  : Slow Model Removal 'iTD1_CLK27'
+Slack : 1.211
+TNS   : 0.000
+
+Type  : Slow Model Removal 'iCLK_50'
+Slack : 2.337
+TNS   : 0.000
+
+Type  : Slow Model Removal 'VGA_Ctrl:u9|oVGA_HS'
+Slack : 3.140
+TNS   : 0.000
+
+Type  : Slow Model Removal 'u6|sdram_pll1|altpll_component|pll|clk[2]'
+Slack : 4.179
+TNS   : 0.000
+
+Type  : Slow Model Removal 'u6|sdram_pll1|altpll_component|pll|clk[0]'
+Slack : 5.467
+TNS   : 0.000
+
+Type  : Slow Model Minimum Pulse Width 'iCLK_50'
+Slack : -1.380
+TNS   : -43.380
+
+Type  : Slow Model Minimum Pulse Width 'iTD1_HS'
+Slack : -1.222
+TNS   : -11.222
+
+Type  : Slow Model Minimum Pulse Width 'I2C_AV_Config:u1|mI2C_CTRL_CLK'
+Slack : -0.500
+TNS   : -56.000
+
+Type  : Slow Model Minimum Pulse Width 'VGA_Ctrl:u9|oVGA_HS'
+Slack : -0.500
+TNS   : -12.000
+
+Type  : Slow Model Minimum Pulse Width 'u6|sdram_pll1|altpll_component|pll|clk[0]'
+Slack : 2.249
+TNS   : 0.000
+
+Type  : Slow Model Minimum Pulse Width 'iTD1_CLK27'
+Slack : 16.138
+TNS   : 0.000
+
+Type  : Slow Model Minimum Pulse Width 'u6|sdram_pll1|altpll_component|pll|clk[2]'
+Slack : 25.851
+TNS   : 0.000
+
+Type  : Fast Model Setup 'u6|sdram_pll1|altpll_component|pll|clk[0]'
+Slack : -3.213
+TNS   : -205.775
+
+Type  : Fast Model Setup 'iTD1_CLK27'
+Slack : -2.554
+TNS   : -1027.553
+
+Type  : Fast Model Setup 'iCLK_50'
+Slack : -0.829
+TNS   : -23.086
+
+Type  : Fast Model Setup 'I2C_AV_Config:u1|mI2C_CTRL_CLK'
+Slack : -0.507
+TNS   : -15.688
+
+Type  : Fast Model Setup 'VGA_Ctrl:u9|oVGA_HS'
+Slack : -0.218
+TNS   : -2.398
+
+Type  : Fast Model Setup 'iTD1_HS'
+Slack : 0.088
+TNS   : 0.000
+
+Type  : Fast Model Setup 'u6|sdram_pll1|altpll_component|pll|clk[2]'
+Slack : 52.508
+TNS   : 0.000
+
+Type  : Fast Model Hold 'iCLK_50'
+Slack : -1.722
+TNS   : -1.722
+
+Type  : Fast Model Hold 'iTD1_CLK27'
+Slack : -1.703
+TNS   : -1.703
+
+Type  : Fast Model Hold 'I2C_AV_Config:u1|mI2C_CTRL_CLK'
+Slack : 0.215
+TNS   : 0.000
+
+Type  : Fast Model Hold 'VGA_Ctrl:u9|oVGA_HS'
+Slack : 0.215
+TNS   : 0.000
+
+Type  : Fast Model Hold 'iTD1_HS'
+Slack : 0.215
+TNS   : 0.000
+
+Type  : Fast Model Hold 'u6|sdram_pll1|altpll_component|pll|clk[0]'
+Slack : 0.215
+TNS   : 0.000
+
+Type  : Fast Model Hold 'u6|sdram_pll1|altpll_component|pll|clk[2]'
+Slack : 0.215
+TNS   : 0.000
+
+Type  : Fast Model Recovery 'u6|sdram_pll1|altpll_component|pll|clk[0]'
+Slack : -3.780
+TNS   : -665.461
+
+Type  : Fast Model Recovery 'u6|sdram_pll1|altpll_component|pll|clk[2]'
+Slack : -2.610
+TNS   : -36.420
+
+Type  : Fast Model Recovery 'iTD1_CLK27'
+Slack : -2.111
+TNS   : -1307.501
+
+Type  : Fast Model Recovery 'VGA_Ctrl:u9|oVGA_HS'
+Slack : -1.307
+TNS   : -15.684
+
+Type  : Fast Model Recovery 'iCLK_50'
+Slack : -0.286
+TNS   : -5.664
+
+Type  : Fast Model Removal 'iTD1_CLK27'
+Slack : 0.657
+TNS   : 0.000
+
+Type  : Fast Model Removal 'iCLK_50'
+Slack : 1.060
+TNS   : 0.000
+
+Type  : Fast Model Removal 'VGA_Ctrl:u9|oVGA_HS'
+Slack : 2.187
+TNS   : 0.000
+
+Type  : Fast Model Removal 'u6|sdram_pll1|altpll_component|pll|clk[2]'
+Slack : 2.479
+TNS   : 0.000
+
+Type  : Fast Model Removal 'u6|sdram_pll1|altpll_component|pll|clk[0]'
+Slack : 3.378
+TNS   : 0.000
+
+Type  : Fast Model Minimum Pulse Width 'iCLK_50'
+Slack : -1.380
+TNS   : -43.380
+
+Type  : Fast Model Minimum Pulse Width 'iTD1_HS'
+Slack : -1.222
+TNS   : -11.222
+
+Type  : Fast Model Minimum Pulse Width 'I2C_AV_Config:u1|mI2C_CTRL_CLK'
+Slack : -0.500
+TNS   : -56.000
+
+Type  : Fast Model Minimum Pulse Width 'VGA_Ctrl:u9|oVGA_HS'
+Slack : -0.500
+TNS   : -12.000
+
+Type  : Fast Model Minimum Pulse Width 'u6|sdram_pll1|altpll_component|pll|clk[0]'
+Slack : 2.249
+TNS   : 0.000
+
+Type  : Fast Model Minimum Pulse Width 'iTD1_CLK27'
+Slack : 16.138
+TNS   : 0.000
+
+Type  : Fast Model Minimum Pulse Width 'u6|sdram_pll1|altpll_component|pll|clk[2]'
+Slack : 25.851
+TNS   : 0.000
+
+------------------------------------------------------------
